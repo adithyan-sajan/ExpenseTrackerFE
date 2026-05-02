@@ -8,7 +8,8 @@ const Input = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [editId, setEditId] = useState(null);
 
-  const API_URL = "http://localhost:3000/items";
+  // Updated API URL
+  const API_URL = "https://expensetrackerbe-y5af.onrender.com/items";
 
   const totalSpent = expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
 
@@ -33,7 +34,7 @@ const Input = () => {
       }
       const newExpense = { title, amount };
       let response = await axios.post(API_URL, newExpense);
-      if (response.status === 201) {
+      if (response.status === 201 || response.status === 200) {
         setTitle("");
         setAmount("");
         fetchExpenses();
@@ -74,24 +75,16 @@ const Input = () => {
         <div className="col-md-8">
           {/* Input Section */}
           <div className="input-group mb-4 shadow-sm">
-            <input 
-              value={title} 
-              onChange={(e) => setTitle(e.target.value)} 
-              type="text" 
-              className="form-control w-50" 
-              placeholder="What did you buy?" 
-            />
-            <input 
-              value={amount} 
-              onChange={(e) => setAmount(e.target.value)} 
-              type="number" 
-              className="form-control" 
-              placeholder="Amount $" 
-            />
+            <input value={title} onChange={(e) => setTitle(e.target.value)} type="text" className="form-control w-50" placeholder="What did you buy?" />
+            <input value={amount} onChange={(e) => setAmount(e.target.value)} type="number" className="form-control" placeholder="Amount $" />
             {isEditing ? (
-              <button onClick={handleUpdateExpense} className="btn btn-warning px-4">Update</button>
+              <button onClick={handleUpdateExpense} className="btn btn-warning px-4">
+                Update
+              </button>
             ) : (
-              <button onClick={handleAddExpense} className="btn btn-primary px-4">Add</button>
+              <button onClick={handleAddExpense} className="btn btn-primary px-4">
+                Add
+              </button>
             )}
           </div>
 
@@ -123,7 +116,7 @@ const Input = () => {
                     </div>
                   </li>
                 ))}
-                {/* Total moved to the end of the list */}
+                {/* Total Summary Row */}
                 <li className="list-group-item list-group-item-secondary d-flex justify-content-between align-items-center">
                   <span className="fw-bold text-uppercase">Total Spent</span>
                   <span className="fw-bold text-success">${totalSpent.toFixed(2)}</span>
